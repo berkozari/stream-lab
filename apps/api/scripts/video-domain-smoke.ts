@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { prisma, disconnectDatabase } from '../src/config/database.js';
 
 // Roll back the whole test transaction: never leave test accounts or videos in the database.
-const rollback = new Error('stream-003-1-expected-rollback');
+const rollback = new Error('video-model-expected-rollback');
 
 async function main(): Promise<void> {
   let verified = false;
@@ -13,7 +13,7 @@ async function main(): Promise<void> {
       async (tx) => {
         const user = await tx.user.create({
           data: {
-            email: `stream-0031-${randomUUID()}@example.invalid`,
+            email: `video1-${randomUUID()}@example.invalid`,
             displayName: 'Video Domain Smoke',
             passwordHash: 'unusable-test-hash',
           },
@@ -22,7 +22,7 @@ async function main(): Promise<void> {
         const video = await tx.video.create({
           data: {
             ownerId: user.id,
-            title: 'STREAM-003.1 video domain smoke',
+            title: 'VIDEO_MODEL video domain smoke',
           },
           include: { owner: true },
         });
@@ -77,7 +77,7 @@ async function main(): Promise<void> {
 
 main()
   .catch((error: unknown) => {
-    console.error('STREAM-003.1 video domain smoke failed:', error);
+    console.error('VIDEO_MODEL video domain smoke failed:', error);
     process.exitCode = 1;
   })
   .finally(async () => {

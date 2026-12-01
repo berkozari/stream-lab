@@ -2,7 +2,6 @@
 
 - **Status:** Accepted for MVP
 - **Date:** 2026-11-23
-- **Milestone:** STREAM-001.1
 
 ## Context
 

@@ -4,7 +4,7 @@ info:
   title: StreamLab API
   version: 0.1.0
   description:
-    'STREAM-001.9 contract-first design. Health, auth/csrf, auth/register and auth/login routes are implemented. Other domain operations
+    'API_CONTRACTS contract-first design. Health, auth/csrf, auth/register and auth/login routes are implemented. Other domain operations
     marked x-streamlab-status: planned are NOT executable yet.'
 servers:
   - url: http://localhost:4000
@@ -142,7 +142,7 @@ paths:
         - Auth
       summary: Log in
       operationId: loginUser
-      description: Same-origin browser login. Requires pre-auth CSRF context and Origin. Short-lived access token returned in JSON; refresh token issued as HttpOnly cookie (rotation is STREAM-002.4).
+      description: Same-origin browser login. Requires pre-auth CSRF context and Origin. Short-lived access token returned in JSON; refresh token issued as HttpOnly cookie (rotation is AUTH_REFRESH).
       x-streamlab-status: implemented
       parameters:
         - name: X-CSRF-Token
@@ -629,7 +629,7 @@ paths:
         - Uploads
       summary: Create direct-upload session
       operationId: createUpload
-      description: Creates a database upload session. A separate signing endpoint will issue the direct PUT URL in STREAM-004.5.
+      description: Creates a database upload session. A separate signing endpoint will issue the direct PUT URL in UPLOAD_SIGNING.
       x-streamlab-status: implemented
       security: *id003
       parameters:
@@ -990,7 +990,7 @@ components:
       type: apiKey
       in: cookie
       name: streamlab_refresh
-      description: Illustrative cookie name; finalize before STREAM-002 implementation.
+      description: Illustrative cookie name; finalize before AUTH implementation.
   schemas:
     ApiError:
       type: object
@@ -1436,7 +1436,7 @@ components:
       allOf:
         - $ref: '#/components/schemas/CreateUploadRequest'
       description: >-
-        Planned STREAM-004.7 only. For files larger than 104857600 bytes (100 MiB)
+        Planned UPLOAD_MULTIPART only. For files larger than 104857600 bytes (100 MiB)
         and at most 2147483648 bytes (2 GiB). No multipart route is implemented.
     MultipartPartReceipt:
       type: object
@@ -1494,7 +1494,7 @@ components:
       type: object
       additionalProperties: false
       description: >-
-        Planned STREAM-004.7 only. Server verifies ownership, order, number of
+        Planned UPLOAD_MULTIPART only. Server verifies ownership, order, number of
         parts, actual object size and content before immutable promotion.
       properties:
         parts:

@@ -1,16 +1,15 @@
 # ADR-009 — Authentication security design and session lifecycle
 
 - **Project:** StreamLab VOD
-- **Milestone / task:** STREAM-002.1
 - **Status:** Proposed for acceptance (documentation only; no auth endpoint is implemented by this ADR)
 - **Date:** 2026-11-23
-- **Related:** ADR-007 (accepted high-level authentication decision), STREAM-001.9 HTTP contracts
+- **Related:** ADR-007 (accepted high-level authentication decision), API_CONTRACTS HTTP contracts
 
 ## Context
 
 StreamLab is a first-party React SPA with one Express REST API. The app needs authenticated creators and viewers, server-side resource authorization, safe session renewal, and predictable logout. Runtime boundaries stay unchanged: `apps/web` feature-based, `apps/api` layer-based, `apps/worker` independent. Prisma schema ownership stays at `apps/api/prisma`.
 
-The existing Prisma model `AuthSession` stores `id`, `userId`, `refreshTokenHash`, `expiresAt`, `revokedAt`, `createdAt`. The existing HTTP contract defines register, login, refresh, logout, and `/users/me` but has **not implemented** the domain endpoints yet. STREAM-002 work must use migrations, never reset existing data.
+The existing Prisma model `AuthSession` stores `id`, `userId`, `refreshTokenHash`, `expiresAt`, `revokedAt`, `createdAt`. The existing HTTP contract defines register, login, refresh, logout, and `/users/me` but has **not implemented** the domain endpoints yet. AUTH work must use migrations, never reset existing data.
 
 ## Decision summary
 
@@ -45,13 +44,13 @@ The existing Prisma model `AuthSession` stores `id`, `userId`, `refreshTokenHash
 
 ## Refresh token and replay design
 
-The existing `AuthSession.refreshTokenHash` represents only the **current** refresh token digest. On its own, it is insufficient to positively identify reuse of a historical token. STREAM-002.4 will introduce a consumed-token history model (name proposed: `ConsumedRefreshToken`) keyed by digest and linked to `AuthSession`.
+The existing `AuthSession.refreshTokenHash` represents only the **current** refresh token digest. On its own, it is insufficient to positively identify reuse of a historical token. AUTH_REFRESH will introduce a consumed-token history model (name proposed: `ConsumedRefreshToken`) keyed by digest and linked to `AuthSession`.
 
 For each refresh: resolve the presented token digest; within a DB transaction lock the session (or use equivalent concurrency-safe compare-and-swap), verify active digest and expiration, store consumed digest, issue replacement digest, and commit. If the digest is a previously consumed token, revoke the associated session and clear the cookie. If token is unknown, reject without revoking an arbitrary session. Avoid a "last write wins" rotation race.
 
 A separate browser-tab refresh may trigger replay policy if a stale cookie is used. React must deduplicate refresh requests and coordinate tabs where feasible. Do not silently loosen replay protection by accepting old tokens indefinitely.
 
-Proposed Prisma additions (to be implemented and migrated at STREAM-002.4, **not** in STREAM-002.1):
+Proposed Prisma additions (to be implemented and migrated at AUTH_REFRESH, **not** in AUTH_1):
 
 - `AuthSession.lastUsedAt`, with existing `expiresAt` serving as absolute expiry; keep `revokedAt`.
 - `ConsumedRefreshToken`: `id`, `sessionId`, `tokenHash` (unique), `consumedAt`; index by `sessionId` and prune after session expiry.

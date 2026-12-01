@@ -17,11 +17,11 @@ Video streaming is not a single upload endpoint. A reliable VOD platform must ac
 
 ## Architecture and design decisions
 
-See [current architecture](../architecture/current-system.md), [ER diagram](../database/current-er-diagram.md), and [ADRs](../adr/README.md). Notable trade-offs are durable PostgreSQL intent versus transient Redis job state; direct-to-storage rather than API upload proxying; user watch progress versus analytics sessions; and host-compatible signed URLs alongside Docker-internal service endpoints.
+See [current architecture](../architecture/current-system.md), [ER diagram](../database/current-er-diagram.md), and [ADRs](../adr/index.md). Notable trade-offs are durable PostgreSQL intent versus transient Redis job state; direct-to-storage rather than API upload proxying; user watch progress versus analytics sessions; and host-compatible signed URLs alongside Docker-internal service endpoints.
 
 ## Evidence, not performance claims
 
-User-reported localhost results from STREAM-010.2/010.5:
+User-reported localhost results from LOCAL_DOCKER/010.5:
 
 | Scope                                      | Result                                                                                      |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------- |
@@ -39,8 +39,8 @@ The first transcoding E2E failed because Docker inherited host-specific `/Users/
 
 ## Screenshots / demo media
 
-Capture only sanitized, locally generated demo content. Suggested images: creator dashboard, upload/resume, watch page/HLS playback, discovery and watch history. Use [the screenshots checklist](screenshots/README.md); no screenshots are included in the repository until supplied and reviewed. Never include developer `.env`, test credentials, signed URLs, unredacted browser traces or real user content.
+Capture only sanitized, locally generated demo content. Suggested images: creator dashboard, upload/resume, watch page/HLS playback, discovery and watch history. Use [the screenshots checklist](screenshots/checklist.md); no screenshots are included in the repository until supplied and reviewed. Never include developer `.env`, test credentials, signed URLs, unredacted browser traces or real user content.
 
 ## What remains
 
-Real GitHub Actions/validated artifact confirmation and PostgreSQL isolated backup/restore are not yet evidenced in this conversation. A public release, production monitoring/SLOs, security assessment, real scale tests and operator approval are **not claimed**. See [release evidence ledger](../release/stream-010.6-release-gates.md).
+Real GitHub Actions/validated artifact confirmation and PostgreSQL isolated backup/restore are not yet evidenced in this conversation. A public release, production monitoring/SLOs, security assessment, real scale tests and operator approval are **not claimed**. See [release evidence ledger](../release/evidence-and-approval.md).

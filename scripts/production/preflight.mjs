@@ -119,10 +119,10 @@ export function validateProductionEnv(env) {
 function main() {
   const errors = validateProductionEnv(process.env);
   if (errors.length) {
-    for (const field of errors) process.stderr.write(`[STREAM-009.7] FAIL: ${field}\n`);
+    for (const field of errors) process.stderr.write(`[PRODUCTION_READINESS] FAIL: ${field}\n`);
     process.exitCode = 1;
   } else {
-    process.stdout.write('[STREAM-009.7] PASS: production environment preflight\n');
+    process.stdout.write('[PRODUCTION_READINESS] PASS: production environment preflight\n');
   }
 }
 

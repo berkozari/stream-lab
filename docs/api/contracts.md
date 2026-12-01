@@ -1,13 +1,13 @@
-# STREAM-001.9 — API Contracts and Documentation
+# API_CONTRACTS — API Contracts and Documentation
 
-Status: **Design complete; domain routes are not implemented in STREAM-001.**
+Status: **Design complete; domain routes are not implemented in FOUNDATION.**
 
 ## Single responsibilities
 
 - `apps/api/docs/openapi/openapi.yaml`: human-readable REST wire contract (OpenAPI 3.1.1).
 - `packages/contracts/src/api/*.ts`: reusable Zod 4 runtime input/response schemas and inferred TypeScript DTOs.
 - `apps/api/prisma/schema.prisma`: database models; **never** return Prisma models directly as API DTOs.
-- `apps/web/src/features/<domain>/services`: consume the endpoint contracts when STREAM-002+ is implemented.
+- `apps/web/src/features/<domain>/services`: consume the endpoint contracts when AUTH+ is implemented.
 - `apps/api/src/schemas`: import/reuse shared request schemas and add API-specific authorization and business validation.
 - `packages/contracts/src/queue.ts`: **existing** BullMQ job contract, separate from HTTP contracts.
 
@@ -17,12 +17,12 @@ OpenAPI and Zod express the same intended wire shape but are maintained as separ
 
 | Group    | Operations                                                | Planned milestone           |
 | -------- | --------------------------------------------------------- | --------------------------- |
-| Health   | GET /health, GET /health/ready                            | Implemented in STREAM-001.6 |
-| Auth     | register, login, refresh, logout; GET /users/me           | STREAM-002                  |
-| Videos   | list, create, details, patch, delete, publish, processing | STREAM-003 / 005 / 007      |
-| Upload   | create upload session, verify completion                  | STREAM-004                  |
-| Playback | HLS access grant                                          | STREAM-006                  |
-| History  | upsert watch progress                                     | STREAM-007                  |
+| Health   | GET /health, GET /health/ready                            | Implemented in FOUNDATION_6 |
+| Auth     | register, login, refresh, logout; GET /users/me           | AUTH                        |
+| Videos   | list, create, details, patch, delete, publish, processing | VIDEO / 005 / 007           |
+| Upload   | create upload session, verify completion                  | UPLOAD                      |
+| Playback | HLS access grant                                          | PLAYBACK                    |
+| History  | upsert watch progress                                     | DISCOVERY                   |
 
 Paths in OpenAPI include the `/api/v1` prefix. A route carrying `x-streamlab-status: planned` **does not exist in Express yet**.
 

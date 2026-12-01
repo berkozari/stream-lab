@@ -1,6 +1,6 @@
 import { prisma } from '../src/config/database.js';
 
-/** Delete only accounts created by STREAM-003.9 browser tests. No wildcard cleanup. */
+/** Delete only accounts created by VIDEO_E2E browser tests. No wildcard cleanup. */
 const email = process.argv[2];
 const expected =
   /^streamlab-video-e2e-[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}@example\.invalid$/u;

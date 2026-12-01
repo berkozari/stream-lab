@@ -34,7 +34,7 @@ if (process.env.STREAMLAB_E2E_TRANSCODING !== '1' || process.env.NODE_ENV === 'p
 }
 const run = promisify(execFile);
 const ffmpeg = process.env.FFMPEG_PATH ?? 'ffmpeg';
-// Explicit opt-in to exercise the multi-rendition ladder before STREAM-006.
+// Explicit opt-in to exercise the multi-rendition ladder before PLAYBACK.
 const verifyAbr = process.env.STREAMLAB_E2E_ABR === '1';
 const sourceSize = verifyAbr ? '1280x720' : '320x240';
 const expectedLabels = verifyAbr ? ['240p', '360p', '480p', '720p'] : ['240p'];

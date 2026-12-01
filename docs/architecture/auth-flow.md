@@ -1,6 +1,6 @@
 # StreamLab Authentication — Lifecycle and boundaries
 
-**Task:** STREAM-002.1. **Current status:** design only; endpoints remain `planned` except health endpoints.
+**Task:** AUTH_1. **Current status:** design only; endpoints remain `planned` except health endpoints.
 
 ## Token / cookie transmission
 
@@ -49,21 +49,21 @@ sequenceDiagram
 
 Do not add `src/modules/` to the API. Avoid user data in the Worker unless a genuine job requires it.
 
-## Known deltas to STREAM-001.9
+## Known deltas to API_CONTRACTS
 
 1. Add `GET /api/v1/auth/csrf` + response DTO and CSRF response/cookie policy.
 2. Add `X-CSRF-Token` requirement to register/login (refresh/logout already specify it).
 3. Keep existing `AuthSessionResponseSchema` body unchanged: access token in JSON, refresh token in cookie.
-4. Confirm cookie name remains `streamlab_refresh` in OpenAPI (provisional as of STREAM-001.9).
+4. Confirm cookie name remains `streamlab_refresh` in OpenAPI (provisional as of API_CONTRACTS).
 5. Only remove `x-streamlab-status: planned` for an endpoint **after** it is actually implemented and tested.
 
 ## Work sequence
 
-- STREAM-002.2: registration + Argon2id + API CRUD contracts; implement CSRF bootstrap as prerequisite for registration if CSRF is enforced from the start.
-- STREAM-002.3: login + access JWT issuance + verification.
-- STREAM-002.4: refresh token rotation / session migrations / replay.
-- STREAM-002.5: logout, `/users/me`, session and permission checks.
-- STREAM-002.6: React auth providers/hooks/client flow.
-- STREAM-002.7: login/register UI and route guards.
-- STREAM-002.8: focused security tests, race and replay tests.
-- STREAM-002.9: integration and browser E2E.
+- AUTH_REGISTER: registration + Argon2id + API CRUD contracts; implement CSRF bootstrap as prerequisite for registration if CSRF is enforced from the start.
+- AUTH_LOGIN: login + access JWT issuance + verification.
+- AUTH_REFRESH: refresh token rotation / session migrations / replay.
+- AUTH_SESSION: logout, `/users/me`, session and permission checks.
+- AUTH_WEB: React auth providers/hooks/client flow.
+- AUTH_UI: login/register UI and route guards.
+- AUTH_SECURITY: focused security tests, race and replay tests.
+- AUTH_E2E: integration and browser E2E.

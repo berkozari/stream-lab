@@ -63,6 +63,6 @@ export function createVideoMultipartClient(http: UploadHttpClient, put: typeof f
       return api(`/uploads/${uploadId}/multipart/complete`, input);
     },
     // GET /uploads/:id/parts and DELETE /uploads/:id/multipart are exposed by the API.
-    // Hook integration and persisted UI recovery state are handled in STREAM-004.8.
+    // Hook integration and persisted UI recovery state are handled in UPLOAD_UI.
   };
 }

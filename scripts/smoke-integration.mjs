@@ -27,7 +27,7 @@ async function main() {
   if (!existsSync('.env')) {
     throw new Error('Root .env missing. Copy .env.example to .env and set local values.');
   }
-  console.info('STREAM-001.10 — Integration Smoke Tests');
+  console.info('INTEGRATION_FOUNDATION — Integration Smoke Tests');
   console.info('Prerequisites: Docker services and pnpm dev (Web, API, Worker) are running.');
   console.info(`Web: ${webBase}\nAPI: ${apiBase}`);
 
@@ -50,11 +50,11 @@ async function main() {
   await command('7/7 API -> BullMQ -> Worker (retry job)', 'pnpm', ['smoke:queue'], {
     QUEUE_SMOKE_RETRY: '1',
   });
-  console.info('\nPASS: STREAM-001.10 integrated infrastructure checks completed.');
+  console.info('\nPASS: INTEGRATION_FOUNDATION integrated infrastructure checks completed.');
   console.info('Manual browser check remains: actual React rendering and mobile layout.');
 }
 
 main().catch((error) => {
-  console.error('\nFAIL: STREAM-001.10 integration smoke:', error);
+  console.error('\nFAIL: INTEGRATION_FOUNDATION integration smoke:', error);
   process.exitCode = 1;
 });

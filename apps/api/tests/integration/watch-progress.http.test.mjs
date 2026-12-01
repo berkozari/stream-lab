@@ -1,5 +1,5 @@
 /**
- * STREAM-007.6: isolated HTTP boundary tests using a deliberately injected auth
+ * DISCOVERY_E2E: isolated HTTP boundary tests using a deliberately injected auth
  * identity and in-memory repository. These do NOT test real JWT cryptography,
  * production database SQL or media storage.
  */

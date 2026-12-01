@@ -16,7 +16,7 @@ type Success<T> = { success: true; data: T };
 /**
  * API calls go through the authenticated client. S3 PUT uses native fetch,
  * deliberately bypassing Axios auth/CSRF interceptors and cookies.
- * Completion/verification is not implemented until STREAM-004.6.
+ * Completion/verification is not implemented until UPLOAD_COMPLETION.
  */
 export function createVideoUploadClient(http: UploadHttpClient, put: DirectPut = fetch) {
   return {

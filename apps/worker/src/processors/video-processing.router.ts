@@ -21,7 +21,7 @@ export type TranscodingHandler = (
 ) => Promise<TranscodingJobResult>;
 
 /**
- * The router is ready for the STREAM-005.4 HLS processor. The live BullMQ worker
+ * The router is ready for the TRANSCODING_4 HLS processor. The live BullMQ worker
  * continues using smoke.processor until the HLS handler can publish complete outputs.
  * Never mark a transcoding job completed after only probing its input.
  */

@@ -1,4 +1,4 @@
-/** STREAM-008.6: Pure UTC trend formatting for video analytics. */
+/** ANALYTICS_6: Pure UTC trend formatting for video analytics. */
 
 export type VideoAnalyticsTotals = {
   qualifiedViews: number;

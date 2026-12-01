@@ -1,4 +1,4 @@
-/** STREAM-008.6: Schema-validated per-video analytics client. */
+/** ANALYTICS_6: Schema-validated per-video analytics client. */
 import {
   CreatorVideoAnalyticsResponseSchema,
   type CreatorAnalyticsRange,

@@ -15,7 +15,7 @@ export type TranscodingJobAdder = (
 ) => Promise<{ id?: string } | undefined>;
 
 /**
- * Producer-only foundation for STREAM-005.2.
+ * Producer-only foundation for TRANSCODING_2.
  * DO NOT call from upload completion until the worker supports video.transcode
  * and the database state transition/recovery workflow is implemented.
  */

@@ -12,7 +12,7 @@ const required = [
   '.husky/pre-commit',
   '.gitattributes',
   'docs/development/code-standards.md',
-  'docs/architecture/stream-001-3-acceptance-checklist.md',
+  'docs/architecture/current-system.md',
 ];
 for (const path of required) {
   assert.ok(existsSync(join(root, path)), `Missing: ${path}`);
@@ -47,5 +47,5 @@ assert.match(
   readFileSync(join(root, 'eslint.config.mjs'), 'utf8'),
   /reactHooks\.configs\.flat\.recommended/,
 );
-console.log('PASS: STREAM-001.3 files, scripts, TS flags and configuration manifests are present.');
+console.log('PASS: FOUNDATION_3 files, scripts, TS flags and configuration manifests are present.');
 console.log('NOTE: ESLint/Prettier execution requires pnpm install.');

@@ -3,9 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 
-const policy = JSON.parse(
-  readFileSync(resolve('docs/architecture/stream-004-1-upload-policy.json'), 'utf8'),
-);
+const policy = JSON.parse(readFileSync(resolve('docs/security/upload-policy.json'), 'utf8'));
 
 test('single PUT limit is smaller than the overall multipart-capable limit', () => {
   assert.equal(policy.singlePutLimitBytes, 100 * 1024 * 1024);

@@ -5,7 +5,7 @@ import {
   type QueueSmokeJobResult,
 } from '@streamlab/contracts';
 
-/** STREAM-001.8 dummy processor. Actual transcoding is introduced in STREAM-005. */
+/** WORKER_FOUNDATION dummy processor. Actual transcoding is introduced in TRANSCODING. */
 export async function processSmokeJob(
   job: Job<QueueSmokeJobData, QueueSmokeJobResult>,
 ): Promise<QueueSmokeJobResult> {

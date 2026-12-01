@@ -127,7 +127,7 @@ try {
   );
 } catch (error) {
   process.exitCode = 1;
-  console.error('FAIL: STREAM-002.8 security smoke');
+  console.error('FAIL: AUTH_SECURITY security smoke');
   console.error(error);
 } finally {
   try {

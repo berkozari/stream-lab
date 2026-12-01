@@ -1,6 +1,6 @@
-# StreamLab — Current system architecture (STREAM-010.6)
+# StreamLab — Current system architecture (DOCUMENTATION)
 
-This document describes the **implemented** localhost VOD system in the checked-out source, rather than the original STREAM-001 design proposal. It complements, and does not retroactively replace, the accepted [ADRs](../adr/README.md).
+This document describes the **implemented** localhost VOD system in the checked-out source, rather than the original FOUNDATION design proposal. It complements, and does not retroactively replace, the accepted [ADRs](../adr/index.md).
 
 ## Components and trust boundaries
 
@@ -53,4 +53,4 @@ In the localhost Compose overlay, web/API, PostgreSQL, Redis and storage use **l
 - Docker worker paths must refer to **container** binaries (`/usr/bin/ffprobe`, `/usr/bin/ffmpeg`). Host-specific paths in a root `.env` caused a local transcoding failure and are not portable into containers.
 - Source code and localhost E2E tests do not certify public TLS ingress, persistent monitoring/alerting, cross-instance scaling or disaster recovery.
 
-See [local operator guide](../development/localhost-operations.md) and [release evidence](../release/stream-010.6-release-gates.md).
+See [local operator guide](../development/localhost-operations.md) and [release evidence](../release/evidence-and-approval.md).

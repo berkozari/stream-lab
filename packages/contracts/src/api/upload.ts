@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { IdSchema, IsoDateTimeSchema } from './common.js';
 
 /**
- * STREAM-004.2 wire constraints. Mirrored from the accepted STREAM-004.1 policy;
+ * UPLOAD_CONTRACTS wire constraints. Mirrored from the accepted UPLOAD_ARCHITECTURE policy;
  * tests guard against drift. These are DECLARED metadata checks, not evidence
  * that object-store bytes are safe. Server verification is required at complete.
  */
@@ -76,7 +76,7 @@ export const CreateUploadRequestSchema = z
     { path: ['fileName'], message: 'File extension must match the declared content type' },
   );
 
-/** Active SINGLE flow in STREAM-004.4/004.5; do not sign >100 MiB PUTs. */
+/** Active SINGLE flow in UPLOAD_SESSION/004.5; do not sign >100 MiB PUTs. */
 export const CreateSinglePutUploadRequestSchema = CreateUploadRequestSchema.refine(
   ({ sizeBytes }) => isWithinByteLimit(sizeBytes, UPLOAD_LIMITS.singlePutLimitBytes),
   {
@@ -85,7 +85,7 @@ export const CreateSinglePutUploadRequestSchema = CreateUploadRequestSchema.refi
   },
 );
 
-/** Reserved for STREAM-004.7; no multipart endpoints are implemented yet. */
+/** Reserved for UPLOAD_MULTIPART; no multipart endpoints are implemented yet. */
 export const CreateMultipartUploadRequestSchema = CreateUploadRequestSchema.refine(
   ({ sizeBytes }) =>
     isWithinByteLimit(sizeBytes, UPLOAD_LIMITS.maxFileSizeBytes) &&
@@ -177,7 +177,7 @@ export const CreateUploadSessionResponseSchema = z.strictObject({
 });
 export type CreateUploadSessionResponse = z.infer<typeof CreateUploadSessionResponseSchema>;
 
-/** STREAM-004.5: revalidate MIME when requesting a short-lived signing capability. */
+/** UPLOAD_SIGNING: revalidate MIME when requesting a short-lived signing capability. */
 export const SignUploadRequestSchema = z.strictObject({
   contentType: UploadContentTypeSchema,
 });
@@ -187,7 +187,7 @@ export type SignUploadRequest = z.infer<typeof SignUploadRequestSchema>;
 export const SignUploadResponseSchema = CreateUploadResponseSchema;
 export type SignUploadResponse = z.infer<typeof SignUploadResponseSchema>;
 
-/** STREAM-004.7: S3-backed resume metadata for the owned upload only. */
+/** UPLOAD_MULTIPART: S3-backed resume metadata for the owned upload only. */
 export const MultipartRecoveryResponseSchema = z.strictObject({
   uploadId: IdSchema,
   partSizeBytes: z.literal(UPLOAD_LIMITS.multipartPartSizeBytes),

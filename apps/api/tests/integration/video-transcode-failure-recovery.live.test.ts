@@ -4,7 +4,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { test } from 'node:test';
 
 /**
- * STREAM-005.6D: Real PostgreSQL + Redis/BullMQ tests, never the application queue.
+ * TRANSCODING_6D: Real PostgreSQL + Redis/BullMQ tests, never the application queue.
  * Only runs against an explicitly selected, migrated disposable *_test database.
  * Each case uses a unique BullMQ queue. No Redis FLUSHDB or shared queue deletion.
  */

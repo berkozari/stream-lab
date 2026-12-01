@@ -16,9 +16,7 @@ import {
 import { readFileSync } from 'node:fs';
 
 const policy = JSON.parse(
-  readFileSync(
-    new URL('../../../docs/architecture/stream-004-1-upload-policy.json', import.meta.url),
-  ),
+  readFileSync(new URL('../../../docs/security/upload-policy.json', import.meta.url)),
 );
 const uuid = '123e4567-e89b-42d3-a456-426614174000';
 const expiresAt = '2026-11-24T10:00:00.000Z';
@@ -29,7 +27,7 @@ const request = (sizeBytes = '1', overrides = {}) => ({
   ...overrides,
 });
 
-test('runtime upload constants agree with the accepted STREAM-004.1 policy', () => {
+test('runtime upload constants agree with the accepted UPLOAD_ARCHITECTURE policy', () => {
   for (const key of [
     'minFileSizeBytes',
     'maxFileSizeBytes',

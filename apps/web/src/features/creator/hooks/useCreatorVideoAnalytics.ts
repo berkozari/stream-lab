@@ -1,4 +1,4 @@
-/** STREAM-008.6: Owner-scoped, selected-video analytics. */
+/** ANALYTICS_6: Owner-scoped, selected-video analytics. */
 import { useQuery } from '@tanstack/react-query';
 import type { CreatorAnalyticsRange } from '@streamlab/contracts';
 import { useAuth } from '@/features/auth/hooks/useAuth';

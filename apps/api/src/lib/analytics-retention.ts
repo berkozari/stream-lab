@@ -1,4 +1,4 @@
-/** STREAM-009.4: retention is deliberately longer than every rolling analytics window. */
+/** ANALYTICS_RETENTION: retention is deliberately longer than every rolling analytics window. */
 export const DEFAULT_ANALYTICS_RETENTION_DAYS = 120;
 export const MIN_ANALYTICS_RETENTION_DAYS = 60;
 export const MAX_ANALYTICS_RETENTION_DAYS = 3650;

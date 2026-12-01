@@ -8,7 +8,7 @@ export type VerifiedBytes = {
   contentType: 'video/mp4' | 'video/webm';
 };
 
-/** Signature detection is only a gate; ffprobe/media decoding belongs to STREAM-005. */
+/** Signature detection is only a gate; ffprobe/media decoding belongs to TRANSCODING. */
 export function sniffVideoContent(prefix: Uint8Array): VerifiedBytes['contentType'] | null {
   if (
     prefix.length >= 12 &&

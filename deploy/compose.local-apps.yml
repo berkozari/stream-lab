@@ -1,4 +1,4 @@
-# STREAM-010.2: opt-in localhost app containers. NEVER use for production.
+# LOCAL_DOCKER: opt-in localhost app containers. NEVER use for production.
 # Compose overlays repo-root compose.yaml: docker compose -f compose.yaml -f deploy/compose.local-apps.yml ...
 # Requires the existing root .env with independent local-only secrets.
 # No database migration, seed, retention purge, or destructive cleanup runs on `up`.

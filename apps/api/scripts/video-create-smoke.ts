@@ -4,8 +4,8 @@ import { prisma, disconnectDatabase } from '../src/config/database.js';
 import { signAccessToken } from '../src/lib/auth-security.js';
 
 const apiBase = process.env.API_BASE_URL ?? 'http://127.0.0.1:4000';
-const email = `stream-0033-${randomUUID()}@example.invalid`;
-const categorySlug = `stream-0033-${randomUUID()}`;
+const email = `video3-${randomUUID()}@example.invalid`;
+const categorySlug = `video3-${randomUUID()}`;
 let userId: string | undefined;
 let videoId: string | undefined;
 let categoryId: string | undefined;
@@ -48,7 +48,7 @@ async function main(): Promise<void> {
   assert.equal(await prisma.video.count({ where: { ownerId: userId } }), 0);
 
   const created = await request({
-    title: '  STREAM-003.3 smoke video  ',
+    title: '  VIDEO_CREATE smoke video  ',
     description: null,
     categoryIds: [categoryId],
   });
@@ -62,7 +62,7 @@ async function main(): Promise<void> {
   assert.ok(result.data);
   videoId = result.data.id;
   assert.equal(result.data.ownerId, userId);
-  assert.equal(result.data.title, 'STREAM-003.3 smoke video');
+  assert.equal(result.data.title, 'VIDEO_CREATE smoke video');
   assert.equal(result.data.status, 'DRAFT');
   assert.equal(result.data.visibility, 'PRIVATE');
   assert.equal(created.headers.get('cache-control'), 'no-store');
@@ -88,7 +88,7 @@ async function main(): Promise<void> {
 main()
   .catch((error: unknown) => {
     console.error(
-      'STREAM-003.3 create video smoke failed. Ensure the API is running on API_BASE_URL:',
+      'VIDEO_CREATE create video smoke failed. Ensure the API is running on API_BASE_URL:',
       apiBase,
     );
     console.error(error);
@@ -104,7 +104,7 @@ main()
       }
       if (categoryId) await prisma.category.deleteMany({ where: { id: categoryId } });
     } catch (error) {
-      console.error('STREAM-003.3 smoke cleanup failed:', error);
+      console.error('VIDEO_CREATE smoke cleanup failed:', error);
       process.exitCode = 1;
     } finally {
       await disconnectDatabase();

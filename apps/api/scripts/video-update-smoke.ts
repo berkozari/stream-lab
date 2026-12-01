@@ -12,7 +12,7 @@ const categoryIds: string[] = [];
 async function main(): Promise<void> {
   const owner = await prisma.user.create({
     data: {
-      email: `stream-0035-owner-${suffix}@example.invalid`,
+      email: `video5-owner-${suffix}@example.invalid`,
       displayName: 'Update Smoke Owner',
       passwordHash: 'unused-test-hash',
     },
@@ -20,7 +20,7 @@ async function main(): Promise<void> {
   userIds.push(owner.id);
   const stranger = await prisma.user.create({
     data: {
-      email: `stream-0035-stranger-${suffix}@example.invalid`,
+      email: `video5-stranger-${suffix}@example.invalid`,
       displayName: 'Update Smoke Stranger',
       passwordHash: 'unused-test-hash',
     },
@@ -159,7 +159,7 @@ async function main(): Promise<void> {
 
 main()
   .catch((error: unknown) => {
-    console.error('STREAM-003.5 smoke failed. Ensure API and PostgreSQL are running:', base);
+    console.error('VIDEO_UPDATE smoke failed. Ensure API and PostgreSQL are running:', base);
     console.error(error);
     process.exitCode = 1;
   })
@@ -176,7 +176,7 @@ main()
       if (categoryIds.length)
         await prisma.category.deleteMany({ where: { id: { in: categoryIds } } });
     } catch (error) {
-      console.error('STREAM-003.5 test cleanup failed:', error);
+      console.error('VIDEO_UPDATE test cleanup failed:', error);
       process.exitCode = 1;
     } finally {
       await disconnectDatabase();

@@ -1,4 +1,4 @@
-/** STREAM-008.6: Owner-scoped single-video performance. */
+/** ANALYTICS_6: Owner-scoped single-video performance. */
 import {
   CreatorVideoAnalyticsResponseSchema,
   type CreatorAnalyticsRange,

@@ -2,12 +2,11 @@
 
 - **Status:** Accepted (architecture; not implemented)
 - **Date:** 2026-11-24
-- **Milestone:** STREAM-004.1
 - **Related:** ADR-003 (direct upload), ADR-004 (async processing), ADR-008 (cleanup/reconciliation)
 
 ## Context and existing design
 
-StreamLab already has `Video`, `VideoUpload`, `MediaAsset`, `VideoRendition`, upload status/mode enums, two **private** S3-compatible buckets, a PostgreSQL-owned API, and an independent BullMQ worker. The current OpenAPI describes `POST /api/v1/videos/{videoId}/uploads` (initiate) and `POST /api/v1/uploads/{uploadId}/complete` (verify); **both remain planned** at STREAM-004.1.
+StreamLab already has `Video`, `VideoUpload`, `MediaAsset`, `VideoRendition`, upload status/mode enums, two **private** S3-compatible buckets, a PostgreSQL-owned API, and an independent BullMQ worker. The current OpenAPI describes `POST /api/v1/videos/{videoId}/uploads` (initiate) and `POST /api/v1/uploads/{uploadId}/complete` (verify); **both remain planned** at UPLOAD_ARCHITECTURE.
 
 Original bytes must **never pass through Express** and must not become public merely because the client reports upload completion. Existing ADR-003's direct-to-storage choice is retained; this ADR tightens lifecycle, upload-key immutability, access boundaries, and race handling.
 
@@ -22,12 +21,12 @@ Original bytes must **never pass through Express** and must not become public me
 
 ## Upload limits (MVP decisions)
 
-The machine-readable, **not-yet-enforced** policy is `docs/architecture/stream-004-1-upload-policy.json`.
+The machine-readable, **not-yet-enforced** policy is `docs/security/upload-policy.json`.
 
 - Allowed client-declared extension/MIME pairs: `.mp4`/`video/mp4`, `.webm`/`video/webm`; allowlist is an early filter, not a trust boundary. Final media format is checked server-side/worker-side before processing.
 - Maximum original size **2 GiB**; minimum size **1 byte** (actual media must still pass validation). File names up to 255 characters are display-only and never become storage keys.
 - Presigned URL TTL **10 minutes** (replay within that window remains possible); server upload-session TTL **24 hours**. Expiry of the URL is distinct from expiry of the session; an expired URL does not grant a renewal for the same mutable key. To retry, create a **new upload attempt and unique key**.
-- **Single PUT at or below 100 MiB**. Files above 100 MiB up to 2 GiB use multipart in STREAM-004.7. This is a planned UX/API boundary: current OpenAPI describes only the single-PUT response.
+- **Single PUT at or below 100 MiB**. Files above 100 MiB up to 2 GiB use multipart in UPLOAD_MULTIPART. This is a planned UX/API boundary: current OpenAPI describes only the single-PUT response.
 - Multipart size **8 MiB per non-final part**, no more than 10,000 parts, numbered 1..N. Validate part boundaries, ETags/checksums and ownership server-side. Expired multipart sessions require `AbortMultipartUpload` and a cleanup/reconciliation job.
 - At most **one active attempt per video** and an initial rate-limit budget of **20 started sessions per user per hour**, subject to monitoring; repeated abuse also needs storage/bytes quotas. Enforce concurrency atomically in the DB rather than relying solely on an application-side count.
 
@@ -52,19 +51,19 @@ The machine-readable, **not-yet-enforced** policy is `docs/architecture/stream-0
 | ----------------------------------------- | ---------- | ------------------------------------------------------------------------------------------ |
 | `POST /api/v1/videos/:videoId/uploads`    | JWT, owner | `201`, upload ID, mode, short-lived signed URL and required headers (single PUT initially) |
 | `POST /api/v1/uploads/:uploadId/complete` | JWT, owner | `202`, only after server-side object verification and durable processing intent            |
-| Multipart create/sign parts/finish/abort  | JWT, owner | Deferred to STREAM-004.7; explicit DTO/OpenAPI extensions                                  |
+| Multipart create/sign parts/finish/abort  | JWT, owner | Deferred to UPLOAD_MULTIPART; explicit DTO/OpenAPI extensions                              |
 
 The **signed method, key, expiry, content type, and required headers** must be exact. Use compatible S3 SigV4 signing; a URL must not give list/read/delete access to other objects. For browser CORS, do not use wildcard origins or public ACLs. Since application endpoints use an in-memory bearer JWT, require existing authenticated session/authorization checks for initiation/completion and apply CSRF protection to any cookie-authenticated mutations introduced later.
 
 ## Threats, mitigations and verification gates
 
-See `docs/security/stream-004-1-upload-threat-model.md` and `docs/development/stream-004-1-acceptance.md`. In particular, test two users, expired sessions and URLs, double completion, oversized object after a falsely small declaration, MIME spoofing, repeated PUT after completion, race with delete, concurrent initiation, untrusted ETag, and orphan multipart cleanup.
+See `docs/security/upload-threat-model.md` and `docs/api/videos-and-uploads.md`. In particular, test two users, expired sessions and URLs, double completion, oversized object after a falsely small declaration, MIME spoofing, repeated PUT after completion, race with delete, concurrent initiation, untrusted ETag, and orphan multipart cleanup.
 
 ## Consequences and non-goals
 
 The design scales upload bandwidth without streaming file bytes through Express, but requires two storage-key phases (staging and verified) and cleanup. Server-side copies may incur storage cost; provider compatibility for conditional-copy/version-pinning and checksums **must be integration-tested on local SILO** before claiming full implementation. If the provider cannot support safe promotion, use a version-pinned or server-streaming verification alternative instead of weakening the invariant.
 
-STREAM-004.1 changes no database schema, API route, TypeScript runtime, or bucket permissions. Runtime development begins with STREAM-004.2–004.7. FFprobe, FFmpeg and HLS are future milestones.
+UPLOAD_ARCHITECTURE changes no database schema, API route, TypeScript runtime, or bucket permissions. Runtime development begins with UPLOAD_CONTRACTS–004.7. FFprobe, FFmpeg and HLS are future milestones.
 
 ## References
 

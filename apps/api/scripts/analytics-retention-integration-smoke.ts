@@ -82,14 +82,17 @@ async function main() {
   assert.equal(await prisma.videoAnalyticsArchive.count({ where: { videoId } }), 0);
   assert.equal(await prisma.video.count({ where: { id: videoId } }), 0);
   console.log(
-    '[STREAM-009.4] PASS: transactional archive, purge, retry and rollback (isolated DB)',
+    '[ANALYTICS_RETENTION] PASS: transactional archive, purge, retry and rollback (isolated DB)',
   );
 }
 
 try {
   await main();
 } catch (error) {
-  console.error('[STREAM-009.4] FAIL:', error instanceof Error ? error.message : 'unknown error');
+  console.error(
+    '[ANALYTICS_RETENTION] FAIL:',
+    error instanceof Error ? error.message : 'unknown error',
+  );
   process.exitCode = 1;
 } finally {
   await disconnectDatabase();

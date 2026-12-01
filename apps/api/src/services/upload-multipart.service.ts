@@ -162,7 +162,7 @@ export function createMultipartUploadService(overrides: Partial<MultipartDeps> =
         }
       }
       await deps.markAssembled(session, ownerId);
-      // Existing STREAM-004.6 streamed size/signature/SHA-256 verification and trusted copy.
+      // Existing UPLOAD_COMPLETION streamed size/signature/SHA-256 verification and trusted copy.
       return CompleteUploadResponseSchema.parse(await deps.verify(uploadId, ownerId));
     },
     async abort(uploadId: string, ownerId: string) {

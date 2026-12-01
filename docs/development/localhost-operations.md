@@ -1,4 +1,4 @@
-# StreamLab — Localhost operator guide (STREAM-010.6)
+# StreamLab — Localhost operator guide (DOCUMENTATION)
 
 **Scope:** opt-in local Docker app stack (`compose.yaml` + `deploy/compose.local-apps.yml`). This guide does **not** authorize production deployments, migrations, restoration into an existing DB, analytics purges, or deleting Docker volumes.
 
@@ -20,7 +20,7 @@ docker compose -f compose.yaml -f deploy/compose.local-apps.yml up -d postgres r
 pnpm --filter @streamlab/api db:migrate:status
 docker compose -f compose.yaml -f deploy/compose.local-apps.yml up -d api worker web
 docker compose -f compose.yaml -f deploy/compose.local-apps.yml ps
-node scripts/smoke-stream-010-2.mjs --web-port 8081
+node scripts/smoke-local-docker.mjs --web-port 8081
 ```
 
 `--web-port` must match the configured `.env` override. The local API is `127.0.0.1:4000` and Docker web was tested at `127.0.0.1:8081`. Do not copy `deploy/compose.production.yml` into local deployment just to bypass preflight.
@@ -47,17 +47,17 @@ If `.env` contains `/Users/...` FFmpeg paths (for host scripts), use **local Com
 ## 4. Browser and integration evidence
 
 ```sh
-node scripts/run-stream-010-5.mjs --plan
-node scripts/run-stream-010-5.mjs --public --web-port 8081
-node scripts/run-stream-010-5.mjs --read --web-port 8081
+node scripts/run-fullstack-e2e.mjs --plan
+node scripts/run-fullstack-e2e.mjs --public --web-port 8081
+node scripts/run-fullstack-e2e.mjs --read --web-port 8081
 ```
 
-The `--read` mode needs creator test credentials. It can update auth sessions but is not a write scenario for analytics/video records. `--upload`, `--playback`, `--analytics-write` and `--transcoding` are **write modes** and require exact opt-in variables plus disposable database/storage. Follow [the E2E procedure](../stream-010.5-full-stack-e2e.md), not generic force flags.
+The `--read` mode needs creator test credentials. It can update auth sessions but is not a write scenario for analytics/video records. `--upload`, `--playback`, `--analytics-write` and `--transcoding` are **write modes** and require exact opt-in variables plus disposable database/storage. Follow [the E2E procedure](../operations/e2e-testing.md), not generic force flags.
 
 ## 5. Database, backups and stop procedure
 
 - Read-only migration check: `pnpm --filter @streamlab/api db:migrate:status`.
-- Back up using the [STREAM-010.4](../stream-010.4-database-backup-restore.md) tool only with a private destination outside Git; an isolated restore rehearsal requires its explicit acknowledgement.
+- Back up using the [DATABASE_RECOVERY](../operations/backup-and-restore.md) tool only with a private destination outside Git; an isolated restore rehearsal requires its explicit acknowledgement.
 - `pnpm --filter @streamlab/api analytics:retention` is **dry-run by default**. Do not enable destructive retention in this workflow.
 - Stop application services without destroying local databases:
 
@@ -69,4 +69,4 @@ The `--read` mode needs creator test credentials. It can update auth sessions bu
 
 ## 6. Release boundary
 
-The local Docker and browser E2E checks establish localhost integration functionality. Actual GitHub Actions execution, backup/restore rehearsal, staging, observability alerting, disaster recovery and human release approval remain separately assessed in [release gates](../release/stream-010.6-release-gates.md).
+The local Docker and browser E2E checks establish localhost integration functionality. Actual GitHub Actions execution, backup/restore rehearsal, staging, observability alerting, disaster recovery and human release approval remain separately assessed in [release gates](../release/evidence-and-approval.md).

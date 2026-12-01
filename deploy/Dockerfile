@@ -1,4 +1,4 @@
-# STREAM-009.7: optional build targets, never a production deployment by themselves.
+# PRODUCTION_READINESS: optional build targets, never a production deployment by themselves.
 # Build from the repository root: docker build -f deploy/Dockerfile --target api .
 FROM node:24-bookworm-slim AS build
 WORKDIR /app
