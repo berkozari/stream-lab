@@ -2,6 +2,8 @@ import './env.js'; // Load root .env lazily, without booting S3 at API startup.
 
 export type StorageConfig = {
   endpoint: string;
+  /** Browser-reachable S3 origin used ONLY to presign upload PUT URLs. */
+  uploadPublicEndpoint?: string;
   region: string;
   forcePathStyle: boolean;
   uploadBucket: string;
@@ -36,6 +38,32 @@ export function readStorageConfig(source: NodeJS.ProcessEnv = process.env): Stor
   }
   if (production && endpoint.protocol !== 'https:') {
     throw new Error('Production S3_ENDPOINT must use HTTPS');
+  }
+  // Never rewrite a presigned URL after signing: SigV4 includes the Host header.
+  // The SDK can sign for a public endpoint without connecting to that endpoint.
+  const publicUploadRaw = source.S3_UPLOAD_PUBLIC_ENDPOINT;
+  let uploadPublicEndpoint: string | undefined;
+  if (publicUploadRaw !== undefined) {
+    let publicUrl: URL;
+    try {
+      publicUrl = new URL(publicUploadRaw);
+    } catch {
+      throw new Error('S3_UPLOAD_PUBLIC_ENDPOINT must be a bare HTTP(S) origin');
+    }
+    if (
+      !['http:', 'https:'].includes(publicUrl.protocol) ||
+      (production && publicUrl.protocol !== 'https:') ||
+      publicUrl.username ||
+      publicUrl.password ||
+      publicUrl.pathname !== '/' ||
+      publicUrl.search ||
+      publicUrl.hash
+    ) {
+      throw new Error(
+        'S3_UPLOAD_PUBLIC_ENDPOINT must be a bare HTTP(S) origin (HTTPS in production)',
+      );
+    }
+    uploadPublicEndpoint = publicUrl.origin;
   }
   const forcePathStyle = source.S3_FORCE_PATH_STYLE ?? 'true';
   if (forcePathStyle !== 'true' && forcePathStyle !== 'false') {
@@ -72,6 +100,7 @@ export function readStorageConfig(source: NodeJS.ProcessEnv = process.env): Stor
   }
   return {
     endpoint: endpoint.origin,
+    ...(uploadPublicEndpoint ? { uploadPublicEndpoint } : {}),
     region: source.S3_REGION || 'us-east-1',
     forcePathStyle: forcePathStyle === 'true',
     uploadBucket,

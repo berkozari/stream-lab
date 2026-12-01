@@ -1,0 +1,105 @@
+# STREAM-010.2: opt-in localhost app containers. NEVER use for production.
+# Compose overlays repo-root compose.yaml: docker compose -f compose.yaml -f deploy/compose.local-apps.yml ...
+# Requires the existing root .env with independent local-only secrets.
+# No database migration, seed, retention purge, or destructive cleanup runs on `up`.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      target: api
+    image: streamlab-api:0102-local
+    # Production image CMD invokes production preflight. This local-only overlay instead
+    # explicitly opts into the existing development runtime. Production Compose is unchanged.
+    command: ['node', 'apps/api/dist/index.js']
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: development
+      PORT: '4000'
+      DATABASE_URL: postgresql://${POSTGRES_USER:?Set POSTGRES_USER}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:?Set POSTGRES_DB}
+      REDIS_URL: redis://redis:6379
+      RATE_LIMIT_STORE: redis
+      S3_ENDPOINT: http://storage:9000
+      S3_UPLOAD_PUBLIC_ENDPOINT: http://127.0.0.1:${S3_PORT:-9000}
+      PLAYBACK_PUBLIC_BASE_URL: http://127.0.0.1:${STREAMLAB_LOCAL_WEB_PORT:-8080}
+      PLAYBACK_S3_PUBLIC_ENDPOINT: http://127.0.0.1:${S3_PORT:-9000}
+      CORS_ORIGINS: http://localhost:${STREAMLAB_LOCAL_WEB_PORT:-8080},http://127.0.0.1:${STREAMLAB_LOCAL_WEB_PORT:-8080}
+      TRUST_PROXY_CIDRS: ''
+    ports:
+      - '127.0.0.1:${STREAMLAB_LOCAL_API_PORT:-4000}:4000'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    init: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=64m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      storage:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'node', 'scripts/production/healthcheck.mjs']
+      interval: 10s
+      timeout: 7s
+      retries: 8
+      start_period: 20s
+    restart: 'no'
+
+  worker:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      target: worker
+    image: streamlab-worker:0102-local
+    command: ['node', 'apps/worker/dist/index.js']
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://${POSTGRES_USER:?Set POSTGRES_USER}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:?Set POSTGRES_DB}
+      REDIS_URL: redis://redis:6379
+      S3_ENDPOINT: http://storage:9000
+      TMPDIR: /scratch
+      FFPROBE_PATH: /usr/bin/ffprobe
+      FFMPEG_PATH: /usr/bin/ffmpeg
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    init: true
+    volumes:
+      - worker_scratch_local:/scratch
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=64m
+    depends_on:
+      api:
+        condition: service_healthy
+    stop_grace_period: 45s
+    restart: 'no'
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      target: web
+    image: streamlab-web:0102-local
+    ports:
+      - '127.0.0.1:${STREAMLAB_LOCAL_WEB_PORT:-8080}:8080'
+    volumes:
+      - ./deploy/nginx-local.conf:/etc/nginx/conf.d/default.conf:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=64m
+      - /var/cache/nginx:rw,nosuid,nodev,size=64m
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: 'no'
+
+volumes:
+  worker_scratch_local:

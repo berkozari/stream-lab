@@ -40,6 +40,17 @@ jobs:
       - run: pnpm build
       - run: node --test scripts/tests/production-preflight.test.mjs scripts/tests/verify-stream-009-7.test.mjs
       - run: node scripts/verify-stream-009-7.mjs
+      - name: Build-only artifact allowlist and SHA manifest
+        run: |
+          node scripts/delivery/prepare-stream-010-3.mjs
+          node scripts/delivery/verify-stream-010-3.mjs
+      - name: Store unapproved candidate (not a release)
+        uses: actions/upload-artifact@v7
+        with:
+          name: streamlab-candidate-${{ github.sha }}
+          path: test-results/streamlab-build-artifact/
+          if-no-files-found: error
+          retention-days: 1
 
   security-regression:
     name: Security and worker regressions (offline fixtures)
@@ -102,3 +113,33 @@ jobs:
       - run: pnpm --filter @streamlab/api db:migrate:deploy
       - run: pnpm db:generate
       - run: pnpm --filter @streamlab/api smoke:analytics:retention
+
+  artifact-delivery:
+    name: Verify and retain build outputs after all CI gates
+    needs: [quality, security-regression, analytics-postgres]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Deliberately no registry push, deployment, release creation or write permission.
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Retrieve candidate from the same workflow run
+        uses: actions/download-artifact@v8
+        with:
+          name: streamlab-candidate-${{ github.sha }}
+          path: test-results/streamlab-build-artifact/
+      - name: Verify commit and every build-output SHA-256
+        run: node scripts/delivery/verify-stream-010-3.mjs
+      - name: Retain verified build outputs (not a release)
+        uses: actions/upload-artifact@v7
+        with:
+          name: streamlab-validated-build-${{ github.sha }}
+          path: test-results/streamlab-build-artifact/
+          if-no-files-found: error
+          retention-days: 14

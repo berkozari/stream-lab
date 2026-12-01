@@ -71,6 +71,9 @@ try {
         await tx.videoUpload.deleteMany({ where: { videoId: { in: ids } } });
         await tx.videoRendition.deleteMany({ where: { videoId: { in: ids } } });
         await tx.mediaAsset.deleteMany({ where: { videoId: { in: ids } } });
+        // VideoTranscodeOutbox.videoId is Restrict: delete fixture outbox rows before Video.
+        // Keep the same transaction and target only videos owned by the generated E2E user.
+        await tx.videoTranscodeOutbox.deleteMany({ where: { videoId: { in: ids } } });
         await tx.video.deleteMany({ where: { ownerId: user.id } });
       }
       await tx.consumedRefreshToken.deleteMany({ where: { session: { userId: user.id } } });

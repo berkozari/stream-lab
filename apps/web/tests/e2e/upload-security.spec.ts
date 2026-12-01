@@ -9,6 +9,10 @@ import { expect, test as base, type BrowserContext, type Page } from '@playwrigh
 /** STREAM-004.9 — live browser/API/S3 E2E; needs local PostgreSQL, API, web and SILO. */
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
 const api = 'http://127.0.0.1:4000/api/v1';
+// Keep existing Vite tests on 5173; opt into localhost Docker only via the E2E runner.
+const browserBaseURL = process.env.STREAMLAB_E2E_DOCKER_WEB_PORT
+  ? `http://127.0.0.1:${process.env.STREAMLAB_E2E_DOCKER_WEB_PORT}`
+  : 'http://127.0.0.1:5173';
 const password = 'StreamLab-Upload-E2E-2026-Strong!';
 const accounts: string[] = [];
 const temporaryFiles: string[] = [];
@@ -109,11 +113,11 @@ const test = base.extend<UploadFixtures, UploadWorkerFixtures>({
   uploadUsers: [
     async ({ browser }, provide) => {
       const ownerContext = await browser.newContext({
-        baseURL: 'http://127.0.0.1:5173',
+        baseURL: browserBaseURL,
       });
 
       const outsiderContext = await browser.newContext({
-        baseURL: 'http://127.0.0.1:5173',
+        baseURL: browserBaseURL,
       });
 
       try {
@@ -200,6 +204,11 @@ test('single PUT: real browser sends bytes to S3, then backend verifies the orig
   await uploadPanel.getByRole('button', { name: 'Yüklemeyi başlat' }).click();
   const response = await completion;
   expect(response.status(), `Completion failed with ${response.status()}`).toBe(200);
+  const completed = (await response.json()) as {
+    data: { videoId: string; status: string };
+  };
+  expect(completed.data.videoId).toBe(videoId);
+  expect(completed.data.status).toBe('QUEUED');
   await expect(uploadPanel).toHaveCount(0);
   expect(sawUnsignedS3Request).toBe(true);
   expect(unexpectedHeaders).toEqual([]);
@@ -208,7 +217,10 @@ test('single PUT: real browser sends bytes to S3, then backend verifies the orig
   expect(video.status()).toBe(200);
   const body = (await video.json()) as { data: { id: string; status: string } };
   expect(body.data.id).toBe(videoId);
-  expect(body.data.status).toBe('UPLOADED');
+  // Completion atomically transitions UPLOADED -> QUEUED and starts asynchronous processing.
+  // This signature-only fixture is not decodable video; FFmpeg may already mark it FAILED.
+  // Upload success is established by HTTP 200 + verified completion contract above.
+  expect(['QUEUED', 'PROCESSING', 'READY', 'FAILED']).toContain(body.data.status);
 });
 
 test('anonymous and second user cannot sign or complete owner upload', async ({
