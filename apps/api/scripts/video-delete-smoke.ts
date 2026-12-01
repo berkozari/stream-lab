@@ -14,7 +14,7 @@ let strangerToken = '';
 async function main(): Promise<void> {
   const owner = await prisma.user.create({
     data: {
-      email: `stream-0036-owner-${suffix}@example.invalid`,
+      email: `video6-owner-${suffix}@example.invalid`,
       displayName: 'Delete Smoke Owner',
       passwordHash: 'test-hash',
     },
@@ -22,7 +22,7 @@ async function main(): Promise<void> {
   users.push(owner.id);
   const stranger = await prisma.user.create({
     data: {
-      email: `stream-0036-guest-${suffix}@example.invalid`,
+      email: `video6-guest-${suffix}@example.invalid`,
       displayName: 'Delete Smoke Stranger',
       passwordHash: 'test-hash',
     },
@@ -150,7 +150,7 @@ async function main(): Promise<void> {
 
 main()
   .catch((error: unknown) => {
-    console.error('STREAM-003.6 delete smoke failed; check API and PostgreSQL:', base);
+    console.error('VIDEO_DELETE delete smoke failed; check API and PostgreSQL:', base);
     console.error(error);
     process.exitCode = 1;
   })
@@ -168,7 +168,7 @@ main()
       if (categories.length)
         await prisma.category.deleteMany({ where: { id: { in: categories } } });
     } catch (error) {
-      console.error('STREAM-003.6 cleanup failed:', error);
+      console.error('VIDEO_DELETE cleanup failed:', error);
       process.exitCode = 1;
     } finally {
       await disconnectDatabase();

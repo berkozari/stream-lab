@@ -3,7 +3,7 @@ import { createUploadStorageService } from '../src/services/storage.service.js';
 import { createMultipartStorage } from '../src/services/upload-multipart-storage.service.js';
 import { createUploadVerificationStorage } from '../src/services/upload-verify-storage.service.js';
 
-/** Only generated STREAM-004.9 identities may be deleted. Never use this on a real user. */
+/** Only generated UPLOAD_E2E identities may be deleted. Never use this on a real user. */
 const email = process.argv[2];
 const expected =
   /^streamlab-upload-e2e-[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}@example\.invalid$/u;
@@ -62,7 +62,7 @@ try {
         }
       }
     }
-    // Mirror STREAM-003.9 cleanup: deleting child records before videos/user.
+    // Mirror VIDEO_E2E cleanup: deleting child records before videos/user.
     await prisma.$transaction(async (tx) => {
       await tx.watchProgress.deleteMany({ where: { userId: user.id } });
       if (ids.length) {
@@ -84,7 +84,7 @@ try {
   if (errors.length) {
     throw new Error(`Upload storage cleanup requires attention: ${errors.join('; ')}`);
   }
-  console.log(`PASS: STREAM-004.9 E2E cleanup (${email})`);
+  console.log(`PASS: UPLOAD_E2E E2E cleanup (${email})`);
 } finally {
   await prisma.$disconnect();
 }

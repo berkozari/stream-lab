@@ -26,7 +26,7 @@ A **Video on Demand (VOD)** full-stack portfolio project with creator video uplo
 | Redis                 | Background queue and shared API rate-limit counters                                       |
 | S3-compatible storage | Original video files and HLS assets; local storage via Docker                             |
 
-See [current architecture](docs/architecture/current-system.md), [database relationships](docs/database/current-er-diagram.md) and [architecture decisions](docs/adr/README.md).
+See [current architecture](docs/architecture/current-system.md), [database relationships](docs/database/current-er-diagram.md) and [architecture decisions](docs/adr/index.md).
 
 ## Requirements
 
@@ -50,11 +50,11 @@ pnpm dev
 
 Development web: `http://localhost:5173` · API liveness: `http://localhost:4000/api/v1/health`.
 
-**Before running migrations or seeds**, review [localhost operations](docs/development/localhost-operations.md) and the [database recovery procedure](docs/stream-010.4-database-backup-restore.md). The sample local passwords are not production credentials.
+**Before running migrations or seeds**, review [localhost operations](docs/development/localhost-operations.md) and the [database recovery procedure](docs/operations/backup-and-restore.md). The sample local passwords are not production credentials.
 
 ## Local full-stack Docker
 
-STREAM-010.2 adds an opt-in overlay for API, worker and web. Use the **localhost** overlay, not the production Compose as a shortcut:
+LOCAL_DOCKER adds an opt-in overlay for API, worker and web. Use the **localhost** overlay, not the production Compose as a shortcut:
 
 ```bash
 # Example: 8080 was occupied during testing; set a free local port such as 8081.
@@ -63,7 +63,7 @@ docker compose -f compose.yaml -f deploy/compose.local-apps.yml config --quiet
 docker compose -f compose.yaml -f deploy/compose.local-apps.yml build api worker web
 docker compose -f compose.yaml -f deploy/compose.local-apps.yml up -d postgres redis storage
 docker compose -f compose.yaml -f deploy/compose.local-apps.yml up -d api worker web
-node scripts/smoke-stream-010-2.mjs --web-port 8081
+node scripts/smoke-local-docker.mjs --web-port 8081
 ```
 
 The Docker worker must use **container** executable paths (`FFPROBE_PATH=/usr/bin/ffprobe` and `FFMPEG_PATH=/usr/bin/ffmpeg`), not the host macOS paths. Configure these in the local Compose worker environment if your `.env` contains host-specific paths. No migration, seed or retention purge is performed automatically by the overlay.
@@ -75,24 +75,24 @@ pnpm lint
 pnpm typecheck
 pnpm format:check
 pnpm build
-node scripts/verify-stream-009-8.mjs --offline
-node scripts/verify-stream-010-6.mjs
+node scripts/verify-hardening-regression.mjs --offline
+node scripts/verify-documentation.mjs
 ```
 
-For localhost browser/integration testing, see [STREAM-010.5](docs/stream-010.5-full-stack-e2e.md). Start with `--public` and `--read`; upload, playback writes, analytics writes and transcoding require **explicit opt-in and disposable local test data**. Do not run the write suites on production or shared databases.
+For localhost browser/integration testing, see [FULLSTACK_E2E](docs/operations/e2e-testing.md). Start with `--public` and `--read`; upload, playback writes, analytics writes and transcoding require **explicit opt-in and disposable local test data**. Do not run the write suites on production or shared databases.
 
 ## Evidence and release status
 
-STREAM-010.5 user-reported local results include 4/4 HTTP smoke, 3/3 public Playwright, authenticated analytics, browser S3 upload/resume, signed HLS playback, qualified analytics write and a full `upload → QUEUED → outbox → BullMQ → FFmpeg → S3 → READY` roundtrip. The previously failing transcoding test was fixed locally by using container FFprobe/FFmpeg paths.
+FULLSTACK_E2E user-reported local results include 4/4 HTTP smoke, 3/3 public Playwright, authenticated analytics, browser S3 upload/resume, signed HLS playback, qualified analytics write and a full `upload → QUEUED → outbox → BullMQ → FFmpeg → S3 → READY` roundtrip. The previously failing transcoding test was fixed locally by using container FFprobe/FFmpeg paths.
 
-**Still separately unverified:** actual GitHub-hosted Actions/artifact delivery, real isolated PostgreSQL backup/restore rehearsal, staging hardening and release approval. See [release evidence and open gates](docs/release/stream-010.6-release-gates.md). **No public release or production deployment is claimed.**
+**Developer-reported:** GitHub Actions were green after the merge; individual job and artifact checksum evidence has not been inspected independently. **Still unverified:** real isolated PostgreSQL backup/restore rehearsal, staging hardening and public release approval. See [release evidence and open gates](docs/release/evidence-and-approval.md). **No public release or production deployment is claimed.**
 
 ## Portfolio and further documentation
 
 - [Project case study](docs/portfolio/streamlab-case-study.md)
 - [Current architecture](docs/architecture/current-system.md) and [data model](docs/database/current-er-diagram.md)
-- [Documentation index](docs/README.md)
+- [Documentation index](docs/index.md)
 - [Local operator guide](docs/development/localhost-operations.md)
-- [Draft release notes](docs/release/stream-010.6-release-notes.md)
+- [Draft release notes](docs/release/release-notes.md)
 
 **Not in current scope:** live streaming, DRM, subscriptions/payment billing or an Internet-facing release.

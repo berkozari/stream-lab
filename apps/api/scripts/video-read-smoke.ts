@@ -12,7 +12,7 @@ let categoryId: string | undefined;
 async function main(): Promise<void> {
   const owner = await prisma.user.create({
     data: {
-      email: `stream-0034-owner-${suffix}@example.invalid`,
+      email: `video4-owner-${suffix}@example.invalid`,
       displayName: 'Read Smoke Owner',
       passwordHash: 'unused-test-hash',
     },
@@ -20,7 +20,7 @@ async function main(): Promise<void> {
   users.push(owner.id);
   const stranger = await prisma.user.create({
     data: {
-      email: `stream-0034-stranger-${suffix}@example.invalid`,
+      email: `video4-stranger-${suffix}@example.invalid`,
       displayName: 'Read Smoke Stranger',
       passwordHash: 'unused-test-hash',
     },
@@ -154,7 +154,7 @@ async function main(): Promise<void> {
 
 main()
   .catch((error: unknown) => {
-    console.error('STREAM-003.4 video read smoke failed. Ensure the API is running at:', base);
+    console.error('VIDEO_READ video read smoke failed. Ensure the API is running at:', base);
     console.error(error);
     process.exitCode = 1;
   })
@@ -167,7 +167,7 @@ main()
       }
       if (categoryId) await prisma.category.deleteMany({ where: { id: categoryId } });
     } catch (error) {
-      console.error('STREAM-003.4 smoke cleanup failed:', error);
+      console.error('VIDEO_READ smoke cleanup failed:', error);
       process.exitCode = 1;
     } finally {
       await disconnectDatabase();

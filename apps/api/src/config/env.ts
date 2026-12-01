@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { parseTrustedProxyCidrs } from '../lib/trusted-proxy.js';
 
-// Root .env is the single local configuration source (STREAM-001.4).
+// Root .env is the single local configuration source (FOUNDATION_4).
 // Existing environment variables always take precedence (CI / production).
 loadEnv({ path: fileURLToPath(new URL('../../../../.env', import.meta.url)), quiet: true });
 

@@ -1,4 +1,4 @@
-/** STREAM-008.5: Creator analytics aggregation/dashboard. */
+/** ANALYTICS_5: Creator analytics aggregation/dashboard. */
 import { prisma } from '../config/database.js';
 import type { Prisma } from '../generated/prisma/client.js';
 import type { CompletedVideoRow, QualifiedVideoRow } from '../lib/creator-analytics-metrics.js';

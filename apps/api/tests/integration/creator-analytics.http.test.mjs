@@ -1,5 +1,5 @@
 /**
- * STREAM-008.8 HTTP boundary regression.
+ * ANALYTICS_E2E HTTP boundary regression.
  * Real Express routers/controllers and analytics state machine, with injected
  * authentication, clock, memory repository and signed-capability verifier.
  * This does NOT prove production JWT verification or live PostgreSQL queries;

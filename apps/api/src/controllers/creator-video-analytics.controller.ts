@@ -1,4 +1,4 @@
-/** STREAM-008.6: Creator-only video analytics detail. */
+/** ANALYTICS_6: Creator-only video analytics detail. */
 import type { RequestHandler } from 'express';
 import { CreatorAnalyticsRangeSchema } from '@streamlab/contracts';
 import { z } from 'zod';

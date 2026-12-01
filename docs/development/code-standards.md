@@ -1,7 +1,6 @@
 # StreamLab — Development Standards
 
-**Milestone:** STREAM-001.3  
-**Status:** Adopted (runtime verification pending)  
+**Status:** Adopted
 **Date:** 2026-11-23
 
 ## Architecture boundaries
@@ -10,7 +9,7 @@
 - `apps/api`: layer-based Express structure: `routes`, `controllers`, `services`, `repositories`, `schemas`, `middlewares`, `config`, `lib`, `utils`, `types`.
 - `apps/worker`: independent Node process; FFmpeg operations never run inside API request handlers.
 - Shared wire types go through `@streamlab/contracts` only. Never import `apps/*/src` from another app.
-- Prisma schema and migrations are owned by `apps/api/prisma` (introduced in STREAM-001.5).
+- Prisma schema and migrations are owned by `apps/api/prisma` (owned by the API package).
 - Avoid placeholder folders/files and abstractions without actual consumers.
 
 ## Naming
@@ -58,7 +57,7 @@ pnpm check           # aggregate gate
 
 ## Git and GitHub
 
-- Branches: `feat/<scope>`, `fix/<scope>`, `chore/<scope>`, `docs/<scope>`; e.g. `chore/stream-001-3-standards`.
+- Branches: `feat/<scope>`, `fix/<scope>`, `chore/<scope>`, `docs/<scope>`; e.g. `chore/foundation-3-standards`.
 - Use Conventional Commits: `feat(videos): add metadata validation`, `fix(upload): handle expired session`, `chore(tooling): add quality gates`.
 - One logical change per commit, with meaningful commit messages. Commit `pnpm-lock.yaml` after dependency installation.
 - Never commit `.env`, secrets, generated Prisma client, `dist`, `coverage`, `node_modules`.

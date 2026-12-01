@@ -1,8 +1,8 @@
-# STREAM-001.10 — Integration Smoke Tests
+# INTEGRATION_FOUNDATION — Integration Smoke Tests
 
 ## Objective
 
-Verify the STREAM-001 foundation as one system, without pretending that planned domain endpoints or real video transcoding are implemented.
+Verify the FOUNDATION foundation as one system, without pretending that planned domain endpoints or real video transcoding are implemented.
 
 The check deliberately keeps **fast tests** (run by `pnpm check`) separate from **integration smoke** (requires Docker and live processes). No new runtime dependencies are introduced.
 
@@ -11,7 +11,7 @@ The check deliberately keeps **fast tests** (run by `pnpm check`) separate from 
 From the repository root:
 
 1. Ensure Node.js 24 and pnpm are installed.
-2. Keep the root `.env` configured from STREAM-001.4. Docker Desktop must be running.
+2. Keep the root `.env` configured for local development. Docker Desktop must be running.
 3. Run `bash scripts/infra-up.sh` to start infrastructure and ensure the private buckets and `mcli` alias exist.
 4. Run `pnpm db:migrate:status` and `pnpm db:smoke` after migrating/seeding, if not done yet.
 5. Run `pnpm dev` in **Terminal 1** (Web, API and Worker). Allow services to start; keep the terminal open.
@@ -73,4 +73,4 @@ Automated real-browser tests are scheduled for the later testing milestone.
 
 ## Out of scope
 
-Actual authentication, video CRUD, direct-to-S3 upload signing, upload verification, FFmpeg transcoding, private HLS playback, production readiness and performance benchmarking are **not** tested or claimed in STREAM-001.
+Actual authentication, video CRUD, direct-to-S3 upload signing, upload verification, FFmpeg transcoding, private HLS playback, production readiness and performance benchmarking are **not** tested or claimed in FOUNDATION.

@@ -7,7 +7,7 @@ export const VIDEO_PROCESSING_SMOKE_JOB_NAME = 'smoke.verify' as const;
 export type QueueSmokeJobData = {
   requestId: string;
   queuedAt: string;
-  /** Used only by the STREAM-001.8 smoke test to exercise BullMQ retries. */
+  /** Used only by the WORKER_FOUNDATION smoke test to exercise BullMQ retries. */
   failFirstAttempt?: boolean;
 };
 
@@ -17,7 +17,7 @@ export type QueueSmokeJobResult = {
   workerPid: number;
 };
 
-/** STREAM-005: versioned, minimal payload for a real transcoding job. */
+/** TRANSCODING: versioned, minimal payload for a real transcoding job. */
 export const VIDEO_TRANSCODE_JOB_NAME = 'video.transcode' as const;
 
 export const VideoTranscodeJobDataSchema = z.strictObject({

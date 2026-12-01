@@ -61,7 +61,7 @@ async function run(): Promise<void> {
   const cutoff = analyticsRetentionCutoff(new Date(), opts.days);
   const eligible = await countExpiredAnalyticsSessions(prisma, cutoff);
   console.log(
-    `[STREAM-009.4] cutoff=${cutoff.toISOString()} eligible=${eligible} mode=${opts.apply ? 'APPLY' : 'DRY_RUN'}`,
+    `[ANALYTICS_RETENTION] cutoff=${cutoff.toISOString()} eligible=${eligible} mode=${opts.apply ? 'APPLY' : 'DRY_RUN'}`,
   );
   if (!opts.apply) return;
   // Production operations must explicitly opt in; no deletion during build/test/bootstrap.
@@ -75,19 +75,22 @@ async function run(): Promise<void> {
     deleted += result.deletedCount;
     batches++;
     console.log(
-      `[STREAM-009.4] batch=${batches} archivedVideos=${result.archiveUpdates} purged=${result.deletedCount}`,
+      `[ANALYTICS_RETENTION] batch=${batches} archivedVideos=${result.archiveUpdates} purged=${result.deletedCount}`,
     );
     if (result.deletedCount < opts.batchSize) break;
   }
   console.log(
-    `[STREAM-009.4] complete batches=${batches} purged=${deleted} bounded=${batches === opts.maxBatches}`,
+    `[ANALYTICS_RETENTION] complete batches=${batches} purged=${deleted} bounded=${batches === opts.maxBatches}`,
   );
 }
 
 try {
   await run();
 } catch (error) {
-  console.error('[STREAM-009.4] failed:', error instanceof Error ? error.message : 'unknown error');
+  console.error(
+    '[ANALYTICS_RETENTION] failed:',
+    error instanceof Error ? error.message : 'unknown error',
+  );
   process.exitCode = 1;
 } finally {
   await disconnectDatabase();

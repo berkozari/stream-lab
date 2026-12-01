@@ -15,7 +15,7 @@ Direct MP4 playback offers limited adaptability. StreamLab requires seekable HTT
 - `GET /api/v1/videos/:id/playback` performs access checks and returns a playback access strategy rather than raw storage credentials.
 - Visibility `PUBLIC` is discoverable, `UNLISTED` is non-discoverable but anyone with link can view, `PRIVATE` restricted to owner/authorized admin. `READY` and published/availability conditions apply independently.
 - Never expose original assets publicly. Production media origin remains restricted behind CDN. For PRIVATE HLS access, authorize **all** playlist and segment requests via a multi-resource mechanism such as CDN signed cookies or equivalent gateway/path authorization; do not assume signing `master.m3u8` alone secures segments.
-- Local MinIO playback/access testing will use an explicit local media gateway/proxy strategy (selected and documented in STREAM-006), never direct public access to private originals.
+- Local MinIO playback/access testing will use an explicit local media gateway/proxy strategy (selected and documented in PLAYBACK), never direct public access to private originals.
 - Initial scope: no DRM or commercial-grade copyright protection.
 
 ## Consequences

@@ -1,4 +1,4 @@
-/** STREAM-008.5: Creator analytics aggregation/dashboard. */
+/** ANALYTICS_5: Creator analytics aggregation/dashboard. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {

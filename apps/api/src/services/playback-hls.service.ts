@@ -146,7 +146,7 @@ export function createPlaybackMasterService(
  * Put signed S3 GET URLs directly in the variant playlist. Using API 302 redirects
  * for XHR segment loads can turn the follow-up Origin into "null" in browsers.
  * The URLs are scoped to committed rendition keys and expire no later than
- * the playback capability. Long-running playback needs renewal (STREAM-006.6).
+ * the playback capability. Long-running playback needs renewal (PLAYBACK_6).
  */
 export function createPlaybackVariantService(
   authorize: (videoId: string, token: unknown) => Promise<MediaClaim> = authorizeMediaClaim,

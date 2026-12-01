@@ -1,4 +1,4 @@
-/** STREAM-008.5: Creator analytics aggregation/dashboard. */
+/** ANALYTICS_5: Creator analytics aggregation/dashboard. */
 import { useQuery } from '@tanstack/react-query';
 import type { CreatorAnalyticsRange } from '@streamlab/contracts';
 import { useAuth } from '@/features/auth/hooks/useAuth';

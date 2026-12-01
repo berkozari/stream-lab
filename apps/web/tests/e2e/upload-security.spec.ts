@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test as base, type BrowserContext, type Page } from '@playwright/test';
 
-/** STREAM-004.9 — live browser/API/S3 E2E; needs local PostgreSQL, API, web and SILO. */
+/** UPLOAD_E2E — live browser/API/S3 E2E; needs local PostgreSQL, API, web and SILO. */
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
 const api = 'http://127.0.0.1:4000/api/v1';
 // Keep existing Vite tests on 5173; opt into localhost Docker only via the E2E runner.
@@ -75,7 +75,7 @@ function authHeaders(identity: Identity) {
   return { authorization: `Bearer ${identity.accessToken}` };
 }
 
-// This is an E2E test, not a media codec test. STREAM-004.6 only sniffs container signature.
+// This is an E2E test, not a media codec test. UPLOAD_COMPLETION only sniffs container signature.
 function uploadFile(buffer = tinyMp4): string {
   // An on-disk fixture keeps File.lastModified identical after reload/reselect.
   const directory = mkdtempSync(join(tmpdir(), 'streamlab-upload-e2e-'));
@@ -85,7 +85,7 @@ function uploadFile(buffer = tinyMp4): string {
   return path;
 }
 
-// STREAM-004.9: two real registrations shared across tests; auth rate limits remain enabled.
+// UPLOAD_E2E: two real registrations shared across tests; auth rate limits remain enabled.
 type UploadUsers = { owner: Identity; outsider: Identity; ownerContext: BrowserContext };
 type UploadFixtures = { owner: Identity; outsider: Identity };
 type UploadWorkerFixtures = { uploadUsers: UploadUsers };

@@ -1,4 +1,4 @@
-/** STREAM-008.6: Aggregates at the database; never reads or exposes raw viewer sessions. */
+/** ANALYTICS_6: Aggregates at the database; never reads or exposes raw viewer sessions. */
 import { prisma } from '../config/database.js';
 import { safeAnalyticsNumber } from '../lib/analytics-retention.js';
 import type {

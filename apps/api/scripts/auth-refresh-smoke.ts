@@ -107,7 +107,7 @@ try {
     'PASS: refresh rotation -> consumed token history -> replay revokes session -> JWT verified',
   );
 } catch (error) {
-  console.error('FAIL: STREAM-002.4 refresh smoke');
+  console.error('FAIL: AUTH_REFRESH refresh smoke');
   console.error(error);
   process.exitCode = 1;
 } finally {

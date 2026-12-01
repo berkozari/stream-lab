@@ -1,4 +1,4 @@
-// StreamLab VOD — STREAM-001.5
+// StreamLab VOD — database schema
 // Schema ownership: apps/api/prisma. The worker must not own migrations.
 generator client {
   provider = "prisma-client"

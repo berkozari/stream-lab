@@ -1,7 +1,7 @@
 import { expect, test, type Page, type Response } from '@playwright/test';
 
 /**
- * STREAM-007.6 live browser checks against the existing development environment.
+ * DISCOVERY_E2E live browser checks against the existing development environment.
  * Each test has an isolated browser context. Signed media URLs and credentials
  * are never printed by these tests.
  */

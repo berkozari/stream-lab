@@ -90,7 +90,7 @@ try {
     'PASS: /users/me -> CSRF logout -> session revoked -> old JWT rejected -> other session active',
   );
 } catch (error) {
-  console.error('FAIL: STREAM-002.5 session smoke');
+  console.error('FAIL: AUTH_SESSION session smoke');
   console.error(error);
   process.exitCode = 1;
 } finally {

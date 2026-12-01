@@ -8,7 +8,7 @@ if [[ ! -f .env ]]; then
   exit 1
 fi
 
-# Same local-only shell-compatible .env convention as STREAM-001.4.
+# Same local-only shell-compatible .env convention as FOUNDATION_4.
 set -a
 # shellcheck disable=SC1091
 source "$ROOT/.env"

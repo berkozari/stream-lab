@@ -15,7 +15,7 @@ Uploading multi-GB videos through Express wastes network bandwidth and applicati
 - Browser sends bytes directly to object storage and reports completion to API.
 - API verifies object existence/size and, when provided, server-confirmed checksums **before** marking upload verified / enqueuing media processing. MIME provided by the browser is untrusted; FFprobe validates actual media structure in worker.
 - Set CORS only for permitted web origin/methods/headers. Do not leak storage credentials to frontend.
-- Multipart upload and cleanup of abandoned multipart sessions will be included when file-size requirements justify them (STREAM-004).
+- Multipart upload and cleanup of abandoned multipart sessions will be included when file-size requirements justify them (UPLOAD).
 - For retries, use a new unique upload key; no overwriting an accepted original.
 
 ## Consequences

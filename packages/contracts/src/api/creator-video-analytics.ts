@@ -1,4 +1,4 @@
-/** STREAM-008.6: Authenticated, owner-scoped single-video analytics. */
+/** ANALYTICS_6: Authenticated, owner-scoped single-video analytics. */
 import { z } from 'zod';
 import { IdSchema } from './common.js';
 import { CreatorAnalyticsRangeSchema } from './creator-analytics.js';

@@ -20,4 +20,4 @@ Video files and background jobs persist across failures. A successful HTTP respo
 
 ## Verification
 
-At least one simulated retry, one enqueue failure, one worker crash, and one interrupted upload have documented recovery behavior before STREAM-006 closure.
+At least one simulated retry, one enqueue failure, one worker crash, and one interrupted upload have documented recovery behavior before PLAYBACK closure.

@@ -1,4 +1,4 @@
-/** STREAM-008.6: Per-video KPIs and accessible, aggregated UTC trend chart. */
+/** ANALYTICS_6: Per-video KPIs and accessible, aggregated UTC trend chart. */
 import type { CreatorAnalyticsRange } from '@streamlab/contracts';
 import { useCreatorVideoAnalytics } from '../hooks/useCreatorVideoAnalytics';
 

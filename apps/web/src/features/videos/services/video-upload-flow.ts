@@ -1,5 +1,5 @@
 /**
- * STREAM-004.8 — Browser upload coordinator, independent of React/HTTP implementation.
+ * UPLOAD_UI — Browser upload coordinator, independent of React/HTTP implementation.
  * Persistence contains owner-scoped IDs and fingerprints, never storage URLs or credentials.
  * Progress is transport progress; "completed" is emitted only after server verification.
  */

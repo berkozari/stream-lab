@@ -1,4 +1,4 @@
-/** STREAM-008.5: Creator analytics aggregation/dashboard. */
+/** ANALYTICS_5: Creator analytics aggregation/dashboard. */
 import { useState } from 'react';
 import type { CreatorAnalyticsRange } from '@streamlab/contracts';
 import { CircleAlert, LoaderCircle } from 'lucide-react';

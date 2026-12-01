@@ -1,6 +1,6 @@
 # StreamLab — Current Prisma entity relationships
 
-Source: `apps/api/prisma/schema.prisma` at the STREAM-010.6 documentation checkpoint. Prisma schema and migrations belong to the API; worker has a separately generated Prisma client.
+Source: `apps/api/prisma/schema.prisma` at the DOCUMENTATION documentation checkpoint. Prisma schema and migrations belong to the API; worker has a separately generated Prisma client.
 
 ```mermaid
 erDiagram
@@ -96,4 +96,4 @@ erDiagram
 - `PlaybackAnalyticsSession` raw rows and `VideoAnalyticsArchive` aggregate totals are distinct. Automatic retention writes are **not** implicitly permitted.
 - Some relations restrict parent deletion; do not treat this diagram as permission to cascade-delete test or production data. Only use the scoped cleanup and restore tools documented in the relevant milestones.
 
-See [database recovery](../stream-010.4-database-backup-restore.md) and the actual Prisma schema for authoritative field constraints and `onDelete` policies.
+See [database recovery](../operations/backup-and-restore.md) and the actual Prisma schema for authoritative field constraints and `onDelete` policies.

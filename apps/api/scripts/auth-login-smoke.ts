@@ -133,7 +133,7 @@ try {
     'PASS: CSRF -> Login -> JWT/HttpOnly cookie -> PostgreSQL session -> invalid credentials (401)',
   );
 } catch (error) {
-  console.error('FAIL: STREAM-002.3 login smoke');
+  console.error('FAIL: AUTH_LOGIN login smoke');
   console.error(error);
   process.exitCode = 1;
 } finally {

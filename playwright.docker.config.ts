@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-/** STREAM-010.5: point Playwright at an already running localhost Docker stack.
+/** FULLSTACK_E2E: point Playwright at an already running localhost Docker stack.
  * No webServer: never start the Vite or API development servers as a side effect.
  */
 const rawPort = process.env.STREAMLAB_E2E_DOCKER_WEB_PORT ?? '8080';

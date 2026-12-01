@@ -1,4 +1,4 @@
-# STREAM-001.4: local-only infrastructure. Web / API / worker run on the host.
+# FOUNDATION_4: local-only infrastructure. Web / API / worker run on the host.
 # Docker Compose reads variables from the root .env (copy .env.example first).
 name: streamlab
 
