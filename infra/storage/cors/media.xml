@@ -3,6 +3,10 @@
   <CORSRule>
     <AllowedOrigin>http://localhost:5173</AllowedOrigin>
     <AllowedOrigin>http://127.0.0.1:5173</AllowedOrigin>
+    <AllowedOrigin>http://localhost:8080</AllowedOrigin>
+    <AllowedOrigin>http://127.0.0.1:8080</AllowedOrigin>
+    <AllowedOrigin>http://localhost:8081</AllowedOrigin>
+    <AllowedOrigin>http://127.0.0.1:8081</AllowedOrigin>
     <AllowedMethod>GET</AllowedMethod>
     <AllowedMethod>HEAD</AllowedMethod>
     <AllowedHeader>*</AllowedHeader>

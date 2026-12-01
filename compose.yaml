@@ -45,7 +45,7 @@ services:
     environment:
       MINIO_ROOT_USER: ${S3_ROOT_USER:?Set S3_ROOT_USER in .env}
       MINIO_ROOT_PASSWORD: ${S3_ROOT_PASSWORD:?Set S3_ROOT_PASSWORD in .env}
-      MINIO_API_CORS_ALLOW_ORIGIN: 'http://localhost:5173,http://127.0.0.1:5173'
+      MINIO_API_CORS_ALLOW_ORIGIN: 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080,http://127.0.0.1:8080,http://localhost:8081,http://127.0.0.1:8081'
     ports:
       - '127.0.0.1:${S3_PORT:-9000}:9000'
       - '127.0.0.1:${S3_CONSOLE_PORT:-9001}:9001'

@@ -45,6 +45,11 @@ export function createUploadStorageService(
 ) {
   const config = options.config ?? readStorageConfig();
   const client = options.client ?? createStorageClient(config);
+  // Keep HEAD/DELETE server-internal; browser PUTs must be signed for their real Host.
+  const signingClient =
+    config.uploadPublicEndpoint && config.uploadPublicEndpoint !== config.endpoint
+      ? createStorageClient({ ...config, endpoint: config.uploadPublicEndpoint })
+      : client;
   const signer: PutUrlSigner = options.signer ?? getSignedUrl;
 
   return {
@@ -69,7 +74,7 @@ export function createUploadStorageService(
         ContentType: input.contentType,
         ...(checksum ? { ChecksumSHA256: checksum } : {}),
       });
-      const url = await signer(client, command, {
+      const url = await signer(signingClient, command, {
         expiresIn: ttl,
         signableHeaders: new Set(['content-type']),
         ...(checksum ? { unhoistableHeaders: new Set(['x-amz-checksum-sha256']) } : {}),

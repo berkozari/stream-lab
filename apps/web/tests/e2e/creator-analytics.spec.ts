@@ -21,7 +21,6 @@ function isOverview(response: Response, range: string): boolean {
   const uri = new URL(response.url());
   return (
     response.request().method() === 'GET' &&
-    response.status() === 200 &&
     uri.pathname.endsWith('/api/v1/creator/analytics') &&
     uri.searchParams.get('range') === range
   );
@@ -30,14 +29,24 @@ function isDetail(response: Response, range: string): boolean {
   const uri = new URL(response.url());
   return (
     response.request().method() === 'GET' &&
-    response.status() === 200 &&
     /^\/api\/v1\/creator\/videos\/[0-9a-f-]{36}\/analytics$/u.test(uri.pathname) &&
     uri.searchParams.get('range') === range
   );
 }
+/** Match analytics requests regardless of status so API errors fail fast instead of timing out. */
+function expectAnalyticsOk(response: Response): void {
+  const uri = new URL(response.url());
+  const range = uri.searchParams.get('range') ?? 'unknown';
+  expect(
+    response.status(),
+    `Creator analytics range=${range} returned HTTP ${response.status()}; check API logs and Prisma migrations`,
+  ).toBe(200);
+}
+
 async function overviewCounts(
   response: Response,
 ): Promise<{ qualifiedViews: number; watchSeconds: number }> {
+  expectAnalyticsOk(response);
   const result = (await response.json()) as {
     data?: { qualifiedViews?: number; watchSeconds?: number };
   };
@@ -76,6 +85,7 @@ test('[auth] owner can inspect a selected video, date ranges and UTC trend', asy
   const firstDetail = page.waitForResponse((response) => isDetail(response, '7d'));
   await open.click();
   const response = await firstDetail;
+  expectAnalyticsOk(response);
   const result = (await response.json()) as { data: { videoId: string; daily: unknown[] } };
   expect(result.data.daily.length).toBeGreaterThanOrEqual(7);
   await expect(page.getByRole('region', { name: 'Seçili video analitiği' })).toBeVisible();
@@ -86,7 +96,9 @@ test('[auth] owner can inspect a selected video, date ranges and UTC trend', asy
   ] as const) {
     const reply = page.waitForResponse((res) => isDetail(res, range));
     await selector.selectOption(range);
-    const payload = (await (await reply).json()) as { data: { daily: unknown[] } };
+    const detailResponse = await reply;
+    expectAnalyticsOk(detailResponse);
+    const payload = (await detailResponse.json()) as { data: { daily: unknown[] } };
     expect(payload.data.daily.length > 0).toBe(hasDaily);
   }
   await page.getByRole('button', { name: 'Kapat', exact: true }).click();

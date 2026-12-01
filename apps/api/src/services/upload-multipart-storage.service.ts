@@ -28,6 +28,11 @@ export function createMultipartStorage(
 ) {
   const config = options.config ?? readStorageConfig();
   const client = options.client ?? createStorageClient(config);
+  // Multipart initiation/list/assemble remain private; only presigning uses public Host.
+  const signingClient =
+    config.uploadPublicEndpoint && config.uploadPublicEndpoint !== config.endpoint
+      ? createStorageClient({ ...config, endpoint: config.uploadPublicEndpoint })
+      : client;
   const signer = options.signer ?? getSignedUrl;
   const key = (location: { videoId: string; uploadId: string }) =>
     createStagingObjectKey(location.videoId, location.uploadId);
@@ -63,7 +68,7 @@ export function createMultipartStorage(
         UploadId: location.storageUploadId,
         PartNumber: partNumber,
       });
-      const url = await signer(client, command, {
+      const url = await signer(signingClient, command, {
         expiresIn: Math.min(UPLOAD_LIMITS.presignedUrlTtlSeconds, expiresInSeconds),
       });
       return { uploadUrl: url, headers: {} as Record<string, string> };
